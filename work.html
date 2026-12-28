@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work — Bea Edney</title>
+    <title>Œuvres — Bea Edney</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,57 +11,33 @@
         <div class="nav-container">
             <a class='logo' href='/'>Bea Edney</a>
             <ul class="nav-links">
-                <li><a href='/work'>Work</a></li>
-                <li><a href='/statement'>Statement</a></li>
+                <li><a href='/work'>Œuvres</a></li>
+                <li><a href='/statement'>Démarche</a></li>
                 <li><a href='/bio'>Bio</a></li>
-                <li><a href='/cv'>CV</a></li>
-                <li><a href='/press'>Press</a></li>
-                <li><a href='/buying'>Where to buy</a></li>
+                <li><a href='/en/cv'>CV</a></li>
+                <li><a href='/en/press'>Presse</a></li>
+                <li><a href='/buying'>Où acheter</a></li>
                 <li><a href='/contact'>Contact</a></li>
+                <li><a class='lang-switch' href='/en/work' lang='en'>EN</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
         <section class="work-section">
-            <h2>Current Work</h2>
-            <!-- The gallery is built automatically from artworks.js -->
+            <h2>Œuvres récentes</h2>
+            <!-- La galerie est construite automatiquement à partir d'artworks.js -->
             <div class="gallery" id="gallery"></div>
-            <noscript><p>Please enable JavaScript to see the gallery.</p></noscript>
+            <noscript><p>Activez JavaScript pour voir la galerie.</p></noscript>
         </section>
     </main>
 
     <footer>
         <p>&copy; 2026 Bea Edney</p>
     </footer>
-
+    <script src="js/site.js"></script>
     <script src="artworks.js"></script>
-    <script>
-        (function () {
-            var gallery = document.getElementById("gallery");
-            var html = "";
-
-            ARTWORKS.forEach(function (a) {
-                var meta = [a.year, a.technique, a.size].filter(Boolean).join(" | ");
-                var inner =
-                    '<img src="' + escapeHTML(a.image) + '" alt="' + escapeHTML(altText(a)) + '" loading="lazy">' +
-                    '<div class="image-details">' +
-                        '<p class="title">' + escapeHTML(a.title) + '</p>' +
-                        '<p class="metadata">' + escapeHTML(meta) + '</p>' +
-                        (a.sold ? '<p class="sold-label"><span class="sold-dot" aria-hidden="true"></span>Sold</p>' : '') +
-                    '</div>';
-
-                if (a.sold) {
-                    html += '<div class="gallery-item is-sold">' + inner + '</div>';
-                } else {
-                    html += '<a class="gallery-item gallery-link" href="piece.html?id=' +
-                            encodeURIComponent(a.id) + '">' + inner + '</a>';
-                }
-            });
-
-            gallery.innerHTML = html;
-        })();
-    </script>
+    <script src="js/gallery.js"></script>
     <script data-goatcounter="https://beatriceedney.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
