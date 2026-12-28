@@ -264,8 +264,12 @@ main {
 
 .year {
     font-weight: 500;
-    min-width: 60px;
+    width: 6.5rem;
     flex-shrink: 0;
+}
+
+.cv-text {
+    flex: 1;
 }
 
 .cv-download {
