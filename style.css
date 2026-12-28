@@ -582,7 +582,8 @@ a.gallery-item:hover img {
     margin-top: 2rem;
     margin-bottom: 0.5rem;
 }
-.buying-content ul {
+.buying-content ul,
+.buying-content ol {
     padding-left: 1.2rem;
     line-height: 1.8;
 }
@@ -593,4 +594,10 @@ a.gallery-item:hover img {
 /* French version on Bio and Statement */
 .french-version {
     margin-top: 3rem;
+}
+
+/* Shop line on the home page */
+.shop-line {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
 }
