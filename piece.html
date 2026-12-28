@@ -68,6 +68,7 @@
             var subject = encodeURIComponent("I'd like to buy: " + label);
             var body = encodeURIComponent("Hello Bea,\n\nI'd like to buy " + label + ".\n\nMy name:\nShipping country:\n\nThank you!");
             var enquireHref = ENQUIRE_EMAIL ? "mailto:" + ENQUIRE_EMAIL + "?subject=" + subject + "&body=" + body : "/contact";
+            var questionHref = ENQUIRE_EMAIL ? "mailto:" + ENQUIRE_EMAIL + "?subject=" + encodeURIComponent("Question about: " + label) : "/contact";
 
             // Image that opens larger in a new tab when clicked
             function zoomable(src, alt) {
@@ -83,7 +84,7 @@
                         (facts ? '<dl class="piece-facts">' + facts + '</dl>' : '') +
                         (a.description ? '<p class="piece-description">' + escapeHTML(a.description) + '</p>' : '') +
                         '<a class="enquire-button" href="' + escapeHTML(enquireHref) + '">Buy this print</a>' +
-                        '<p class="buy-note">I\'ll post it to you within the EU. Or see it in person at Artisans d\'ici, Grand\'Rue 68, Gembloux. Questions? Just reply, I answer within 24 hours. <a href="/buying">Where to buy</a></p>' +
+                        '<p class="buy-note">I\'ll post it to you within the EU. Or see it in person at Artisans d\'ici, Grand\'Rue 68, Gembloux. Questions? <a href="' + escapeHTML(questionHref) + '">Email me</a>, I answer within 24 hours. <a href="/buying">Where to buy</a></p>' +
                     '</div>' +
                 '</div>';
 
